@@ -74,7 +74,7 @@ textarea {
 
 Этот сайт я сделал специально для тебя. Прошу тебя, оцени мои старания. И прости ещё раз.</p>
         <button type="button" data-next="intro">Продолжить</button>
-        <div class="signature">:)</div>
+        <div class="signature">С любовью к тебе :)</div>
     </section>
 
     <section id="intro" class="screen">
@@ -101,13 +101,13 @@ textarea {
     </section>
 
     <section id="transition" class="screen">
-        <h1>Я давно хотел спросить...</h1>
+        <h1>Основываясь на том что было между нами...я хочу спросить.</h1>
         <button type="button" data-next="relationship">Продолжить</button>
     </section>
 
     <section id="relationship" class="screen">
         <h1>Ты бы дала мне хотя бы шанс быть твоим парнем?</h1>
-        <p>Можешь ответить честно. Я приму твой ответ.</p>
+        <p>Только ответь честно.</p>
         <div class="choice-area" id="relationshipChoices">
             <button type="button" id="yesButton">Да</button>
             <button type="button" id="noButton">Нет</button>
@@ -120,7 +120,7 @@ textarea {
     </section>
 
     <section id="noScreen" class="screen">
-        <h1>... Спасибо за ответ</h1>
+        <h1>...Занешь я хочу поблагодарить тебя за всë. За твои советы, за то внимание которое ты мне уделяла,за все душевные разговоры.И я никогда не забуду твои голубые глаза и твою до смерти прекрасную улыбку. Я любил тебя и до сих пор люблю какой бы ответ ты не выбрала </h1>
         <p>Спасибо, что ответила честно.</p>
     </section>
 
@@ -133,7 +133,7 @@ textarea {
     </section>
 
     <section id="finished" class="screen">
-        <h1>Спасибо, что уделила время</h1>
+        <h1>Занешь я хочу поблагодарить тебя за всë. За твои советы, за то внимание которое ты мне уделяла,за все душевные разговоры.И я никогда не забуду твои голубые глаза и твою до смерти прекрасную улыбку. Я любил тебя и до сих пор люблю какой бы ответ ты не выбрала. </h1>
     </section>
 
     <div id="status" role="status" aria-live="polite"></div>
@@ -237,7 +237,7 @@ document.getElementById("hugNo").addEventListener("click", () => {
 const noButton = document.getElementById("noButton");
 const choiceArea = document.getElementById("relationshipChoices");
 let dodgeCount = 0;
-const maxDodges = 300;
+const maxDodges = 500;
 
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     noButton.addEventListener("mouseenter", (event) => {
