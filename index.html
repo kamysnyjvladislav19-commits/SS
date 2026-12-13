@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Небольшой сюрприз</title>
+<style>
+* { box-sizing: border-box; }
+:root { color-scheme: light; }
+body {
+    margin: 0; min-height: 100vh; padding: 24px;
+    display: flex; align-items: center; justify-content: center;
+    background: #f7f7f7; color: #222;
+    font-family: Georgia, "Times New Roman", serif;
+}
+.card {
+    position: relative; width: min(100%, 650px); min-height: 390px;
+    padding: 54px 42px; background: #fff; border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,.08);
+    display: flex; flex-direction: column; justify-content: center;
+    text-align: center; overflow: hidden;
+}
+.screen { display: none; animation: appear .45s ease both; }
+.screen.active { display: block; }
+h1 { margin: 0 0 22px; font-size: clamp(25px, 4vw, 34px); font-weight:  normal; line-height: 1.3; }
+p { margin: 0 auto 24px; max-width: 520px; font-size: 18px; line-height: 1.65; white-space: pre-line; }
+button {
+    min-width: 145px; margin: 8px; padding: 13px 23px;
+    border: 1px solid #333; border-radius: 7px;
+    background: #fff; color: #222; font: 16px Georgia, serif;
+    cursor: pointer; transition: background .2s, color .2s, transform .2s;
+}
+button:hover { background: #222; color: #fff; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid #777; outline-offset: 3px; }
+textarea {
+    display: block; width: 100%; min-height: 95px; margin: 12px 0 20px;
+    padding: 13px; border: 1px solid #bbb; border-radius: 7px;
+    resize: vertical; font: 16px Georgia, serif; color: #222;
+}
+.small-note { color: #777; font-size: 13px; margin-top: 14px; }
+.signature { position: absolute; left: 24px; bottom: 18px; color: #999; font-size: 14px; font-style: italic; }
+.choice-area {
+    position: relative; width: min(100%, 430px); height: 76px;
+    margin: 8px auto 0; display: flex; align-items: center; justify-content: center; gap: 18px;
+}
+.choice-area button { margin: 0; }
+#noButton { position: relative; }
+#status { min-height: 24px; margin-top: 18px; color: #666; font-size: 14px; }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) {
+    body { padding: 14px; }
+    .card { min-height: 430px; padding: 42px 22px 56px; }
+    p { font-size: 16px; }
+    .signature { left: 18px; bottom: 14px; }
+    .choice-area { gap: 10px; }
+    button { min-width: 125px; padding: 12px 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<main class="card">
+    <section id="welcome" class="screen active">
+        <h1>Привет!</h1>
+        <p>У меня для тебя кое-что есть...</p>
+        <button type="button" data-next="apology">Продолжить</button>
+    </section>
+
+    <section id="apology" class="screen">
+        <h1>Но сначала хочу кое-что сказать...</h1>
+        <p>Лиз, мне правда жаль за то, что я написал, но у меня есть на то причины, и ты их знаешь. В тот день у меня не было настроения и был тильт на фоне мыслей об одиночестве.
+
+Этот сайт я сделал специально для тебя. Прошу тебя, оцени мои старания. И прости ещё раз.</p>
+        <button type="button" data-next="intro">Продолжить</button>
+        <div class="signature">:)</div>
+    </section>
+
+    <section id="intro" class="screen">
+        <h1>Я хочу тебя кое о чём спросить</h1>
+        <button type="button" data-next="qFlowers">Продолжить</button>
+    </section>
+
+    <section id="qFlowers" class="screen">
+        <h1>Какие цветы тебе нравятся?</h1>
+        <textarea id="flowers" placeholder="Твой ответ..." aria-label="Какие цветы тебе нравятся?"></textarea>
+        <button type="button" data-answer-next="qMood" data-field="flowers">Продолжить</button>
+    </section>
+
+    <section id="qMood" class="screen">
+        <h1>Что обычно поднимает тебе настроение?</h1>
+        <textarea id="mood" placeholder="Твой ответ..." aria-label="Что обычно поднимает тебе настроение?"></textarea>
+        <button type="button" data-answer-next="qWeekend" data-field="mood">Продолжить</button>
+    </section>
+
+    <section id="qWeekend" class="screen">
+        <h1>Как прошли твои выходные?</h1>
+        <textarea id="weekend" placeholder="Твой ответ..." aria-label="Как прошли твои выходные?"></textarea>
+        <button type="button" data-answer-next="transition" data-field="weekend">Продолжить</button>
+    </section>
+
+    <section id="transition" class="screen">
+        <h1>Я давно хотел спросить...</h1>
+        <button type="button" data-next="relationship">Продолжить</button>
+    </section>
+
+    <section id="relationship" class="screen">
+        <h1>Ты бы дала мне хотя бы шанс быть твоим парнем?</h1>
+        <p>Можешь ответить честно. Я приму твой ответ.</p>
+        <div class="choice-area" id="relationshipChoices">
+            <button type="button" id="yesButton">Да</button>
+            <button type="button" id="noButton">Нет</button>
+        </div>
+    </section>
+
+    <section id="yesScreen" class="screen">
+        <h1>Я в тебе не сомневался ❤</h1>
+        <button type="button" data-next="hugQuestion">Далее</button>
+    </section>
+
+    <section id="noScreen" class="screen">
+        <h1>... Спасибо за ответ</h1>
+        <p>Спасибо, что ответила честно.</p>
+    </section>
+
+    <section id="hugQuestion" class="screen">
+        <h1>А обнять можно?</h1>
+        <div class="choice-area">
+            <button type="button" id="hugYes">Да</button>
+            <button type="button" id="hugNo">Нет</button>
+        </div>
+    </section>
+
+    <section id="finished" class="screen">
+        <h1>Спасибо, что уделила время</h1>
+    </section>
+
+    <div id="status" role="status" aria-live="polite"></div>
+</main>
+
+<!-- Ответы отправляются в Google Apps Script через скрытую форму. -->
+<iframe name="formFrame" id="formFrame" title="Отправка ответов" style="display:none"></iframe>
+<form id="submissionForm"
+      action="https://script.google.com/macros/s/AKfycby6IxtGect-sL9WhGbaduvsDkMUTEDXeglG1NNtzWdTUEAZgAZU3B1Aizs7MpwC8KBn/exec"
+      method="POST" target="formFrame" style="display:none">
+    <input name="flowers" id="sendFlowers">
+    <input name="mood" id="sendMood">
+    <input name="weekend" id="sendWeekend">
+    <input name="relationship" id="sendRelationship">
+    <input name="hug" id="sendHug">
+</form>
+
+<script>
+"use strict";
+
+const answers = {
+    flowers: "",
+    mood: "",
+    weekend: "",
+    relationship: "",
+    hug: "Не задавался"
+};
+
+let submitted = false;
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => screen.classList.remove("active"));
+    const next = document.getElementById(id);
+    if (next) next.classList.add("active");
+    document.getElementById("status").textContent = "";
+}
+
+function submitAnswers() {
+    if (submitted) return;
+    submitted = true;
+
+    document.getElementById("sendFlowers").value = answers.flowers;
+    document.getElementById("sendMood").value = answers.mood;
+    document.getElementById("sendWeekend").value = answers.weekend;
+    document.getElementById("sendRelationship").value = answers.relationship;
+    document.getElementById("sendHug").value = answers.hug;
+
+    document.getElementById("submissionForm").submit();
+    document.getElementById("status").textContent =
+        "Ответы переданы форме. Спасибо!";
+}
+
+document.querySelectorAll("[data-next]").forEach(button => {
+    button.addEventListener("click", () => showScreen(button.dataset.next));
+});
+
+document.querySelectorAll("[data-answer-next]").forEach(button => {
+    button.addEventListener("click", () => {
+        const field = button.dataset.field;
+        const value = document.getElementById(field).value.trim();
+        if (!value) {
+            document.getElementById("status").textContent = "Пожалуйста, напиши ответ перед продолжением.";
+            document.getElementById(field).focus();
+            return;
+        }
+        answers[field] = value;
+        showScreen(button.dataset.answerNext);
+    });
+});
+
+document.getElementById("yesButton").addEventListener("click", () => {
+    answers.relationship = "Да";
+    answers.hug = "Не задан — ответ на вопрос об отношениях: Да";
+    showScreen("yesScreen");
+});
+
+document.getElementById("noButton").addEventListener("click", () => {
+    answers.relationship = "Нет";
+    answers.hug = "Не задавался — ответ на вопрос об отношениях: Нет";
+    submitAnswers();
+    showScreen("noScreen");
+});
+
+document.getElementById("hugYes").addEventListener("click", () => {
+    answers.hug = "Да";
+    submitAnswers();
+    showScreen("finished");
+});
+
+document.getElementById("hugNo").addEventListener("click", () => {
+    answers.hug = "Нет";
+    submitAnswers();
+    showScreen("finished");
+});
+
+/*
+  На компьютерах кнопка «Нет» перемещается при наведении мыши.
+  После тридцати перемещений остаётся на последнем месте и её можно нажать.
+  На сенсорных устройствах остаётся обычной кнопкой.
+*/
+const noButton = document.getElementById("noButton");
+const choiceArea = document.getElementById("relationshipChoices");
+let dodgeCount = 0;
+const maxDodges = 300;
+
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    noButton.addEventListener("mouseenter", (event) => {
+        if (dodgeCount >= maxDodges) return;
+
+        const areaRect = choiceArea.getBoundingClientRect();
+        const buttonWidth = noButton.offsetWidth;
+        const buttonHeight = noButton.offsetHeight;
+        const padding = 4;
+        const maxLeft = Math.max(padding, areaRect.width - buttonWidth - padding);
+        const maxTop = Math.max(padding, areaRect.height - buttonHeight - padding);
+
+        // Переводим кнопку в абсолютное позиционирование внутри области ответов.
+        noButton.style.position = "absolute";
+        noButton.style.margin = "0";
+
+        let left = padding;
+        let top = padding;
+        const mouseX = event.clientX;
+        const mouseY = event.clientY;
+
+        // Стараемся выбрать место подальше от курсора.
+        let bestDistance = -2;
+        for (let i = 0; i < 20; i++) {
+            const candidateLeft = padding + Math.random() * Math.max(0, maxLeft - padding);
+            const candidateTop = padding + Math.random() * Math.max(0, maxTop - padding);
+            const candidateX = areaRect.left + candidateLeft + buttonWidth / 2;
+            const candidateY = areaRect.top + candidateTop + buttonHeight / 2;
+            const distance = Math.hypot(candidateX - mouseX, candidateY - mouseY);
+            if (distance > bestDistance) {
+                bestDistance = distance;
+                left = candidateLeft;
+                top = candidateTop;
+            }
+        }
+
+        noButton.style.left = left + "px";
+        noButton.style.top = top + "px";
+        dodgeCount++;
+    });
+}
+</script>
+</body>
+</html>
